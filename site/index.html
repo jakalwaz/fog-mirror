@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d2a2e">
+<title>Fog Mirror</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overlock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<h1 class="unseen">Fog Mirror</h1>
+<canvas id="mirror" tabindex="0" role="img" aria-label="The mirror. Hold a finger still to breathe on it, then draw in the fog. With a keyboard: B breathes, arrow keys move the finger, space puts it down and lifts it."></canvas>
+<video id="video" playsinline muted hidden></video>
+<div id="finger" hidden></div>
+<button id="sound" type="button" aria-pressed="false">Sound</button>
+
+<section id="welcome" aria-labelledby="invite">
+  <p id="invite">Breathe on the glass, then write in the fog.</p>
+  <p id="more"></p>
+  <button id="on" type="button">Turn on the mirror</button>
+  <button id="without" type="button" class="quiet">Use it without a camera</button>
+  <p class="small">The camera picture never leaves this device.</p>
+</section>
+
+<div id="controls" hidden>
+  <p id="say" role="status"></p>
+  <nav id="tools" aria-label="Mirror">
+    <button id="breathe" type="button">Breathe</button>
+    <button id="wipe" type="button">Wipe</button>
+    <button id="reply" type="button">Write back</button>
+    <button id="again" type="button">See it again</button>
+    <button id="save" type="button">Save</button>
+    <button id="send" type="button">Hide a message</button>
+  </nav>
+</div>
+
+<dialog id="keep" aria-labelledby="keep-title">
+  <h2 id="keep-title">Keep this mirror</h2>
+  <p>The video shows the glass fog up and the writing appear, stroke by stroke. It is made on this device.</p>
+  <div class="row"><button id="film" type="button">Save video</button><button id="picture" type="button">Save picture</button><button type="button" class="quiet" data-close>Close</button></div>
+</dialog>
+
+<dialog id="hidden" aria-labelledby="hidden-title">
+  <h2 id="hidden-title">Your message is on the glass</h2>
+  <p>Whoever opens this link sees a clean mirror. When they breathe on it, your writing appears.</p>
+  <p id="where"></p>
+  <div class="row"><button id="copy" type="button">Copy link</button><a id="look" target="_blank" rel="noopener">See it their way</a><button type="button" class="quiet" data-close>Close</button></div>
+</dialog>
+</body>
+</html>
